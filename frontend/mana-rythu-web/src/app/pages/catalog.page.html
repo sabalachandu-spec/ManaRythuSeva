@@ -1,0 +1,83 @@
+<section class="catalog-page">
+  <div class="catalog-heading">
+    <div class="catalog-copy">
+      <span class="eyebrow">{{ t('marketEyebrow') }}</span>
+      <h1>{{ t('marketTitle') }}</h1>
+      <p>{{ t('marketBody') }}</p>
+    </div>
+    <div class="catalog-mark" aria-hidden="true"><span>✳</span><small>FIELD<br>NOTES / 01</small></div>
+  </div>
+
+  <div class="catalog-tools">
+    <label class="search-box">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input
+        type="search"
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+        [placeholder]="t('searchPlaceholder')"
+        aria-label="Search marketplace"
+      >
+      @if (search()) {
+        <button type="button" class="clear-search" (click)="search.set('')" aria-label="Clear search">×</button>
+      }
+    </label>
+    <label class="category-filter">
+      <span class="sr-only">{{ t('allCategories') }}</span>
+      <select [ngModel]="category()" (ngModelChange)="category.set($event)">
+        <option value="">{{ t('allCategories') }}</option>
+        @for (item of categories(); track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <div class="results-meta">
+    @if (!loading() && !error()) {
+      <span><strong>{{ filteredListings().length }}</strong> {{ t('resultCount') }}</span>
+      <span class="results-leaf" aria-hidden="true">✳</span>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="catalog-state" role="status"><span class="loader"></span>{{ t('loading') }}</div>
+  } @else if (error()) {
+    <div class="catalog-state error-state" role="alert">
+      <span class="state-icon">!</span>
+      <h2>{{ t('loadError') }}</h2>
+      <p>{{ error() }}</p>
+      <button class="button button-dark" type="button" (click)="load()">{{ t('retry') }}</button>
+    </div>
+  } @else if (filteredListings().length === 0) {
+    <div class="catalog-state empty-state">
+      <span class="state-icon" aria-hidden="true">✳</span>
+      <h2>{{ commodities().length === 0 ? t('noCommoditiesTitle') : t('noListingsTitle') }}</h2>
+      <p>{{ commodities().length === 0 ? t('noCommoditiesBody') : t('noListingsBody') }}</p>
+    </div>
+  } @else {
+    <div class="listing-grid">
+      @for (listing of filteredListings(); track listing.id; let index = $index) {
+        <article class="listing-card">
+          <a class="listing-image" [class.image-olive]="index % 3 === 1" [class.image-clay]="index % 3 === 2" [routerLink]="['/products', listing.id]" [attr.aria-label]="listing.title">
+            @if (listing.images.length > 0) {
+              <img [src]="listing.images[0].imageUrl" [alt]="listing.images[0].altText || listing.title" loading="lazy">
+            } @else {
+              <span class="produce-illustration" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+            }
+            <span class="fresh-tag">{{ t('active') }}</span>
+          </a>
+          <div class="listing-body">
+            <div class="listing-kicker">{{ listing.commodityName }} <span>·</span> {{ listing.unit }}</div>
+            <h2><a [routerLink]="['/products', listing.id]">{{ listing.title }}</a></h2>
+            <p class="listing-quantity">{{ listing.quantity }} {{ listing.unit }} {{ t('available') }}</p>
+            <div class="listing-card-bottom">
+              <strong>{{ formatPrice(listing.pricePerUnit) }} <small>/ {{ listing.unit }}</small></strong>
+              <a class="round-arrow" [routerLink]="['/products', listing.id]" [attr.aria-label]="t('viewDetails')">↗</a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,94 @@
+<section class="auth-page">
+  <div class="auth-story">
+    <span class="eyebrow">{{ t('trustBilingual') }}</span>
+    <h1>{{ t('heroTitle') }}</h1>
+    <p>{{ t('heroBody') }}</p>
+    <div class="auth-story-art" aria-hidden="true">
+      <span class="story-sun"></span>
+      <span class="story-field"></span>
+      <span class="story-stem stem-a"><i></i><i></i></span>
+      <span class="story-stem stem-b"><i></i><i></i></span>
+      <span class="story-note">from our fields, with care</span>
+    </div>
+  </div>
+
+  <div class="auth-card">
+    <span class="eyebrow">{{ t('brand') }}</span>
+    <h2>{{ registerMode ? t('registerTitle') : t('signInTitle') }}</h2>
+    <p class="auth-intro">{{ registerMode ? t('registerBody') : t('signInBody') }}</p>
+
+    @if (error()) {
+      <div class="form-alert" role="alert">{{ error() }}</div>
+    }
+
+    <form #authForm="ngForm" (ngSubmit)="submit()">
+      @if (registerMode) {
+        <label>
+          <span>{{ t('fullName') }}</span>
+          <input
+            type="text"
+            name="fullName"
+            [(ngModel)]="form.fullName"
+            required
+            maxlength="150"
+            autocomplete="name"
+            placeholder="e.g. Sita Devi"
+          >
+        </label>
+      }
+      <label>
+        <span>{{ t('email') }}</span>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="form.email"
+          required
+          maxlength="320"
+          autocomplete="email"
+          placeholder="you@example.com"
+        >
+      </label>
+      <label>
+        <span>{{ t('password') }}</span>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="form.password"
+          required
+          [minlength]="registerMode ? 10 : 1"
+          maxlength="128"
+          [autocomplete]="registerMode ? 'new-password' : 'current-password'"
+          placeholder="••••••••••"
+        >
+        @if (registerMode) {
+          <small class="field-hint">{{ t('passwordHint') }}</small>
+        }
+      </label>
+      @if (registerMode) {
+        <fieldset class="role-picker">
+          <legend>{{ t('accountType') }}</legend>
+          <label [class.selected]="role() === 'farmer'">
+            <input type="radio" name="role" value="farmer" [checked]="role() === 'farmer'" (change)="role.set('farmer')">
+            <span class="role-icon" aria-hidden="true">✳</span>
+            <span>{{ t('farmer') }}</span>
+          </label>
+          <label [class.selected]="role() === 'buyer'">
+            <input type="radio" name="role" value="buyer" [checked]="role() === 'buyer'" (change)="role.set('buyer')">
+            <span class="role-icon" aria-hidden="true">⌖</span>
+            <span>{{ t('buyer') }}</span>
+          </label>
+        </fieldset>
+      }
+      <button class="button button-dark auth-submit" type="submit" [disabled]="authForm.invalid || submitting()">
+        {{ submitting() ? t('loading') : (registerMode ? t('createAccount') : t('signIn')) }}
+        @if (!submitting()) { <span aria-hidden="true">→</span> }
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      {{ registerMode ? t('hasAccount') : t('noAccount') }}
+      <a [routerLink]="registerMode ? '/login' : '/register'">{{ registerMode ? t('signInLink') : t('createOne') }}</a>
+    </p>
+    <div class="auth-security"><span>⌑</span> {{ t('secureAccount') }}</div>
+  </div>
+</section>

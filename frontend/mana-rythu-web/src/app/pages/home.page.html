@@ -1,0 +1,118 @@
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="eyebrow-mark">✳</span>{{ t('heroEyebrow') }}</span>
+    <h1>{{ t('heroTitle') }}</h1>
+    <p class="hero-description">{{ t('heroBody') }}</p>
+    <div class="hero-actions">
+      <a class="button button-lime" routerLink="/commodities">
+        {{ t('browseProduce') }}
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a class="text-link" routerLink="/register">{{ t('joinCommunity') }} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-trust">
+      <div class="avatar-stack" aria-hidden="true">
+        <span>ర</span><span>క</span><span>మ</span><span>+</span>
+      </div>
+      <div>
+        <strong>{{ t('trustLabel') }}</strong>
+        <small>{{ t('trustDirect') }} <span>·</span> {{ t('trustLocal') }}</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-label="Illustration of a farmer tending crops">
+    <div class="sun-orbit"></div>
+    <div class="visual-label"><span></span> GROWN WITH CARE</div>
+    <div class="field field-back"></div>
+    <div class="field field-mid"></div>
+    <div class="field field-front"></div>
+    <div class="farmer-figure">
+      <div class="farmer-hat"></div>
+      <div class="farmer-head"></div>
+      <div class="farmer-body"></div>
+      <div class="farmer-arm"></div>
+      <div class="farmer-leg leg-left"></div>
+      <div class="farmer-leg leg-right"></div>
+    </div>
+    <div class="crop crop-one"><i></i><i></i><i></i><b></b></div>
+    <div class="crop crop-two"><i></i><i></i><i></i><b></b></div>
+    <div class="crop crop-three"><i></i><i></i><i></i><b></b></div>
+    <div class="floating-note">
+      <span class="floating-icon">↗</span>
+      <span><strong>From local farms</strong><small>to your community</small></span>
+    </div>
+    <span class="visual-scribble" aria-hidden="true">growing together</span>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <span>{{ t('trustLabel') }}</span>
+  <div><span class="strip-leaf">✳</span>{{ t('trustDirect') }}</div>
+  <div><span class="strip-leaf">✳</span>{{ t('trustLocal') }}</div>
+  <div><span class="strip-leaf">✳</span>{{ t('trustBilingual') }}</div>
+</section>
+
+<section class="categories-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">{{ t('categoryEyebrow') }}</span>
+      <h2>{{ t('categoryTitle') }}</h2>
+      <p>{{ t('categoryBody') }}</p>
+    </div>
+    <a class="text-link" routerLink="/commodities">{{ t('allCommodities') }} <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <div class="category-grid">
+    <a class="category-card category-grains" routerLink="/commodities">
+      <span class="category-number">01 / FIELD</span>
+      <span class="category-art grain-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="category-card-bottom"><strong>{{ t('categoryGrains') }}</strong><span>↗</span></span>
+    </a>
+    <a class="category-card category-pulses" routerLink="/commodities">
+      <span class="category-number">02 / FIELD</span>
+      <span class="category-art pulse-art" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+      <span class="category-card-bottom"><strong>{{ t('categoryPulses') }}</strong><span>↗</span></span>
+    </a>
+    <a class="category-card category-produce" routerLink="/commodities">
+      <span class="category-number">03 / FIELD</span>
+      <span class="category-art produce-art" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+      <span class="category-card-bottom"><strong>{{ t('categoryProduce') }}</strong><span>↗</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="steps-section">
+  <div class="steps-intro">
+    <span class="eyebrow">{{ t('howEyebrow') }}</span>
+    <h2>{{ t('howTitle') }}</h2>
+    <p>{{ t('heroBody') }}</p>
+  </div>
+  <div class="steps-list">
+    <article class="step">
+      <span class="step-number">01</span>
+      <div><h3>{{ t('stepOne') }}</h3><p>{{ t('stepOneBody') }}</p></div>
+      <span class="step-arrow">↗</span>
+    </article>
+    <article class="step">
+      <span class="step-number">02</span>
+      <div><h3>{{ t('stepTwo') }}</h3><p>{{ t('stepTwoBody') }}</p></div>
+      <span class="step-arrow">↗</span>
+    </article>
+    <article class="step">
+      <span class="step-number">03</span>
+      <div><h3>{{ t('stepThree') }}</h3><p>{{ t('stepThreeBody') }}</p></div>
+      <span class="step-arrow">↗</span>
+    </article>
+  </div>
+</section>
+
+<section class="home-cta">
+  <div class="cta-flower" aria-hidden="true">✳</div>
+  <div>
+    <span class="eyebrow">{{ t('trustBilingual') }}</span>
+    <h2>{{ t('ctaTitle') }}</h2>
+    <p>{{ t('ctaBody') }}</p>
+  </div>
+  <a class="button button-lime" routerLink="/register">{{ t('joinCommunity') }} <span aria-hidden="true">↗</span></a>
+</section>

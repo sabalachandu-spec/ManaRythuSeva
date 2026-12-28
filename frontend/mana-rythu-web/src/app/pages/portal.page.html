@@ -1,0 +1,203 @@
+<section class="portal-layout">
+  <aside class="portal-sidebar">
+    <div class="portal-user">
+      <span class="user-avatar">{{ auth.user()?.fullName?.slice(0, 1) || 'M' }}</span>
+      <span class="user-info">
+        <strong>{{ auth.user()?.fullName }}</strong>
+        <small>{{ t(roleLabel) }}</small>
+      </span>
+    </div>
+    <span class="sidebar-label">{{ t('portalEyebrow') }}</span>
+    <nav class="portal-nav" aria-label="Portal navigation">
+      @for (item of navItems; track item.section) {
+        <a
+          [routerLink]="['/portal', role(), item.section]"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ t(item.key) }}</span>
+          @if (item.section === 'offers' && offers().filter(isPending).length > 0) {
+            <span class="nav-count">{{ offers().filter(isPending).length }}</span>
+          }
+        </a>
+      }
+    </nav>
+    <div class="sidebar-help">
+      <span>✳</span>
+      <p>{{ t('tagline') }}</p>
+      <a routerLink="/commodities">{{ t('navMarket') }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+
+  <div class="portal-main">
+    <header class="portal-heading">
+      <div>
+        <span class="eyebrow">{{ t('portalEyebrow') }}</span>
+        <h1>{{ t(pageTitle) }}</h1>
+      </div>
+      <div class="portal-heading-actions">
+        <span class="account-role">{{ t(roleLabel) }}</span>
+        @if (role() === 'farmer') {
+          <a class="button button-dark button-small" [routerLink]="['/portal', role(), 'add-product']">+ {{ t('addProduct') }}</a>
+        }
+        @if (role() === 'buyer') {
+          <a class="button button-dark button-small" routerLink="/commodities">{{ t('searchProducts') }} <span aria-hidden="true">⌕</span></a>
+        }
+      </div>
+    </header>
+
+    @if (error()) {
+      <div class="portal-alert portal-alert-error" role="alert">
+        <span>{{ error() }}</span>
+        <button type="button" (click)="reload()">{{ t('retry') }}</button>
+      </div>
+    }
+    @if (notice()) {
+      <div class="portal-alert portal-alert-success" role="status">{{ notice() }}</div>
+    }
+
+    @if (loading()) {
+      <div class="portal-loading" role="status"><span class="loader"></span>{{ t('loading') }}</div>
+    } @else {
+      @if (section() === 'dashboard') {
+        <div class="dashboard-welcome">
+          <div>
+            <h2>{{ t('hello') }}, {{ auth.user()?.fullName?.split(' ')?.[0] }} <span>✳</span></h2>
+            <p>{{ t('dashboardIntro') }}</p>
+          </div>
+          <div class="welcome-date">{{ formatDate(today) }}</div>
+        </div>
+        <div class="stat-grid">
+          @if (role() === 'farmer') {
+            <article class="stat-card"><span class="stat-icon sage">✳</span><small>{{ t('listedProducts') }}</small><strong>{{ listings().length }}</strong><span class="stat-note">{{ profile()?.farmName || t('farmer') }}</span></article>
+            <article class="stat-card"><span class="stat-icon peach">↔</span><small>{{ t('openOffers') }}</small><strong>{{ offers().filter(isPending).length }}</strong><span class="stat-note">{{ t('buyerOffers') }}</span></article>
+            <article class="stat-card"><span class="stat-icon blue">▤</span><small>{{ t('activeOrders') }}</small><strong>{{ orders().filter(isActiveOrder).length }}</strong><span class="stat-note">{{ t('myOrders') }}</span></article>
+          } @else if (role() === 'buyer') {
+            <article class="stat-card"><span class="stat-icon sage">⌕</span><small>{{ t('marketplaceListings') }}</small><strong>{{ listings().length }}</strong><span class="stat-note">{{ t('navMarket') }}</span></article>
+            <article class="stat-card"><span class="stat-icon peach">▤</span><small>{{ t('purchaseOrders') }}</small><strong>{{ orders().length }}</strong><span class="stat-note">{{ t('myOrders') }}</span></article>
+            <article class="stat-card"><span class="stat-icon blue">↗</span><small>{{ t('activeOrders') }}</small><strong>{{ orders().filter(isActiveOrder).length }}</strong><span class="stat-note">{{ t('transactions') }}</span></article>
+          } @else {
+            <article class="stat-card"><span class="stat-icon sage">✳</span><small>{{ t('marketplaceListings') }}</small><strong>{{ listings().length }}</strong><span class="stat-note">{{ t('productApprovals') }}</span></article>
+            <article class="stat-card"><span class="stat-icon peach">▤</span><small>{{ t('orderVolume') }}</small><strong>{{ orders().length }}</strong><span class="stat-note">{{ t('orderMonitoring') }}</span></article>
+            <article class="stat-card"><span class="stat-icon blue">↗</span><small>{{ t('activeOrders') }}</small><strong>{{ orders().filter(isActiveOrder).length }}</strong><span class="stat-note">{{ t('reports') }}</span></article>
+          }
+        </div>
+
+        <div class="dashboard-lower">
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><span class="eyebrow">{{ t('portalEyebrow') }}</span><h2>{{ t('recentActivity') }}</h2></div><a [routerLink]="['/portal', role(), role() === 'admin' ? 'monitoring' : 'orders']">{{ t('myOrders') }} <span>↗</span></a></div>
+            @if (orders().length === 0) {
+              <div class="panel-empty"><span class="empty-symbol">▤</span><strong>{{ t('noOrdersTitle') }}</strong><p>{{ t('noOrdersBody') }}</p></div>
+            } @else {
+              @for (order of orders().slice(0, 4); track order.id) {
+                <div class="activity-row"><span class="activity-mark">↗</span><span class="activity-copy"><strong>{{ order.orderNumber }}</strong><small>{{ formatDate(order.createdAt) }}</small></span><span class="status-pill" [attr.data-status]="order.status">{{ tStatus(order.status) }}</span><strong class="activity-value">{{ order.subtotal | currency: 'INR' }}</strong></div>
+              }
+            }
+          </section>
+          <section class="panel quick-panel">
+            <span class="eyebrow">{{ t('portalEyebrow') }}</span>
+            <h2>{{ t('quickActions') }}</h2>
+            @if (role() === 'farmer') {
+              <a class="quick-action" [routerLink]="['/portal', role(), 'add-product']"><span class="quick-icon">+</span><span>{{ t('createListing') }}<small>{{ t('addFirstListing') }}</small></span><span class="quick-arrow">↗</span></a>
+              <a class="quick-action" [routerLink]="['/portal', role(), 'offers']"><span class="quick-icon">↔</span><span>{{ t('buyerOffers') }}<small>{{ t('openOffers') }}</small></span><span class="quick-arrow">↗</span></a>
+            } @else {
+              <a class="quick-action" routerLink="/commodities"><span class="quick-icon">⌕</span><span>{{ t('exploreListings') }}<small>{{ t('searchProducts') }}</small></span><span class="quick-arrow">↗</span></a>
+              <a class="quick-action" [routerLink]="['/portal', role(), 'orders']"><span class="quick-icon">▤</span><span>{{ t('purchaseOrders') }}<small>{{ t('myOrders') }}</small></span><span class="quick-arrow">↗</span></a>
+            }
+          </section>
+        </div>
+      } @else if (section() === 'products' || section() === 'search') {
+        @if (role() === 'buyer') {
+          <div class="portal-callout"><span class="callout-icon">⌕</span><div><strong>{{ t('searchProducts') }}</strong><p>{{ t('marketBody') }}</p></div><a class="button button-dark button-small" routerLink="/commodities">{{ t('navMarket') }} <span>↗</span></a></div>
+        } @else if (listings().length === 0) {
+          <div class="panel panel-empty-state"><span class="empty-symbol">✳</span><h2>{{ t('noProductsTitle') }}</h2><p>{{ t('noProductsBody') }}</p><a class="button button-dark" [routerLink]="['/portal', role(), 'add-product']">{{ t('createListing') }} <span>→</span></a></div>
+        } @else {
+          <div class="portal-listing-grid">
+            @for (listing of listings(); track listing.id; let index = $index) {
+              <article class="portal-listing-card">
+                <div class="portal-listing-art" [class.art-olive]="index % 2 === 1">
+                  @if (listing.images.length > 0) { <img [src]="listing.images[0].imageUrl" [alt]="listing.images[0].altText || listing.title"> }
+                  @else { <span aria-hidden="true">✳</span> }
+                  <span class="status-pill" [attr.data-status]="listing.status">{{ tStatus(listing.status) }}</span>
+                </div>
+                <div class="portal-listing-info"><small>{{ listing.commodityName }} · {{ listing.unit }}</small><h2>{{ listing.title }}</h2><p>{{ listing.quantity }} {{ listing.unit }} {{ t('available') }}</p><strong>{{ listing.pricePerUnit | currency: 'INR' }} <small>/ {{ listing.unit }}</small></strong></div>
+              </article>
+            }
+          </div>
+        }
+      } @else if (section() === 'add-product') {
+        <section class="panel listing-form-panel">
+          @if (commodities().length === 0) {
+            <div class="panel-empty"><span class="empty-symbol">✳</span><strong>{{ t('addCommodityFirst') }}</strong><p>{{ t('addCommodityFirst') }}</p></div>
+          } @else {
+            <form #listingForm="ngForm" (ngSubmit)="submitListing()">
+              <div class="form-grid">
+                <label class="wide-field"><span>{{ t('commodity') }}</span>
+                  <select name="commodityId" [(ngModel)]="newListing.commodityId" required>
+                    <option value="">{{ t('chooseCommodity') }}</option>
+                    @for (commodity of commodities(); track commodity.id) { <option [value]="commodity.id">{{ commodity.name }}</option> }
+                  </select>
+                </label>
+                <label class="wide-field"><span>{{ t('title') }}</span><input name="title" [(ngModel)]="newListing.title" maxlength="200" required></label>
+                <label><span>{{ t('quantity') }}</span><input type="number" name="quantity" [(ngModel)]="newListing.quantity" min="0.001" step="0.001" required></label>
+                <label><span>{{ t('unit') }}</span><input name="unit" [(ngModel)]="newListing.unit" maxlength="30" required></label>
+                <label><span>{{ t('price') }} (₹)</span><input type="number" name="price" [(ngModel)]="newListing.pricePerUnit" min="0" step="0.01" required></label>
+                <label class="wide-field"><span>{{ t('description') }}</span><textarea name="description" [(ngModel)]="newListing.description" rows="4" maxlength="4000"></textarea></label>
+              </div>
+              <button class="button button-dark" type="submit" [disabled]="listingForm.invalid || saving()">{{ saving() ? t('loading') : t('saveListing') }} <span>→</span></button>
+            </form>
+          }
+        </section>
+      } @else if (section() === 'offers') {
+        @if (offers().filter(isPending).length === 0) {
+          <div class="panel panel-empty-state"><span class="empty-symbol">↔</span><h2>{{ t('noOffersTitle') }}</h2><p>{{ t('noOffersBody') }}</p></div>
+        } @else {
+          <div class="offer-list">
+            @for (offer of offers(); track offer.id) {
+              @if (isPending(offer)) {
+                <article class="panel offer-card">
+                  <div class="offer-card-heading"><span class="offer-avatar">↔</span><div><small>{{ t('buyerOffers') }}</small><h2>{{ offer.listingTitle }}</h2></div><span class="status-pill" [attr.data-status]="offer.status">{{ tStatus(offer.status) }}</span></div>
+                  <div class="offer-facts"><span><small>{{ t('quantity') }}</small><strong>{{ offer.offeredQuantity }}</strong></span><span><small>{{ t('offerPrice') }}</small><strong>{{ offer.offeredPricePerUnit | currency: 'INR' }}</strong></span><span><small>{{ t('orderedOn') }}</small><strong>{{ formatDate(offer.createdAt) }}</strong></span></div>
+                  @if (offer.message) { <p class="offer-message">“{{ offer.message }}”</p> }
+                  <div class="offer-actions"><button class="button button-dark" type="button" (click)="decideOffer(offer, 'accepted')">{{ t('accept') }}</button><button class="button button-outline button-small" type="button" (click)="decideOffer(offer, 'rejected')">{{ t('reject') }}</button></div>
+                </article>
+              }
+            }
+          </div>
+        }
+      } @else if (section() === 'orders' || section() === 'transactions' || section() === 'monitoring') {
+        @if (filteredOrders().length === 0) {
+          <div class="panel panel-empty-state"><span class="empty-symbol">▤</span><h2>{{ t('noOrdersTitle') }}</h2><p>{{ section() === 'transactions' ? t('noTransactions') : t('noOrdersBody') }}</p></div>
+        } @else {
+          <div class="orders-list">
+            @for (order of filteredOrders(); track order.id) {
+              <article class="panel order-card">
+                <div class="order-card-heading"><div><small>{{ t('orderNumber') }}</small><h2>{{ order.orderNumber }}</h2></div><span class="status-pill" [attr.data-status]="order.status">{{ tStatus(order.status) }}</span></div>
+                <div class="order-summary"><span>{{ t('orderedOn') }} <strong>{{ formatDate(order.createdAt) }}</strong></span><span>{{ t('subtotal') }} <strong>{{ order.subtotal | currency: 'INR' }}</strong></span><span>{{ t('quantity') }} <strong>{{ order.items.reduce(sumQuantity, 0) }}</strong></span></div>
+                @if (orderAction(order); as action) {
+                  <button class="button button-outline button-small order-action" type="button" (click)="updateOrder(order, action.status)">{{ t(action.label) }} <span>→</span></button>
+                }
+              </article>
+            }
+          </div>
+        }
+      } @else if (section() === 'storage') {
+        <section class="storage-panel panel">
+          <div class="storage-art" aria-hidden="true"><span>◫</span><i></i><i></i><b></b></div>
+          <div><span class="eyebrow">{{ t('storage') }}</span><h2>{{ t('storageTitle') }}</h2><p>{{ t('storageBody') }}</p>
+            <ul><li>{{ t('storageTipOne') }}</li><li>{{ t('storageTipTwo') }}</li><li>{{ t('storageTipThree') }}</li></ul>
+          </div>
+        </section>
+      } @else if (section() === 'reports') {
+        <section class="reports-panel panel">
+          <span class="eyebrow">{{ t('reports') }}</span><h2>{{ t('overviewReport') }}</h2>
+          <div class="report-stats"><div><small>{{ t('marketplaceListings') }}</small><strong>{{ listings().length }}</strong></div><div><small>{{ t('orderVolume') }}</small><strong>{{ orders().length }}</strong></div><div><small>{{ t('activeOrders') }}</small><strong>{{ orders().filter(isActiveOrder).length }}</strong></div><div><small>{{ t('subtotal') }}</small><strong>{{ totalOrderValue | currency: 'INR' }}</strong></div></div>
+          <p class="report-note">{{ t('comingSoonBody') }}</p>
+        </section>
+      } @else {
+        <section class="panel panel-empty-state upcoming-panel"><span class="empty-symbol">✳</span><span class="eyebrow">{{ t('portalEyebrow') }}</span><h2>{{ t('comingSoon') }}</h2><p>{{ t('comingSoonBody') }}</p></section>
+      }
+    }
+  </div>
+</section>

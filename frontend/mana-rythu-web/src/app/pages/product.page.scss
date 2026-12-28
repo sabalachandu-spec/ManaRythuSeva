@@ -1,0 +1,271 @@
+:host {
+  display: block;
+  padding: 35px clamp(20px, 7vw, 110px) 20px;
+}
+
+.product-page {
+  max-width: 1260px;
+  margin-inline: auto;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #657469;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #244b34;
+}
+
+.product-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: start;
+  gap: clamp(35px, 7vw, 100px);
+  margin-top: 27px;
+}
+
+.product-media {
+  position: relative;
+  display: grid;
+  min-height: 410px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #e6ead5, #d7e2cd);
+}
+
+.product-media > img {
+  width: 100%;
+  height: 410px;
+  object-fit: cover;
+}
+
+.product-stamp {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  padding: 8px 11px;
+  border-radius: 999px;
+  color: #35543d;
+  background: rgba(255, 254, 250, 0.9);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.product-art {
+  position: relative;
+  display: grid;
+  width: 220px;
+  height: 220px;
+  place-items: center;
+  border: 1px solid rgba(95, 120, 77, 0.18);
+  border-radius: 50%;
+  color: #779162;
+  background: rgba(255, 255, 255, 0.19);
+}
+
+.product-art > span {
+  position: absolute;
+  top: 8px;
+  color: rgba(94, 122, 73, 0.3);
+  font-size: 225px;
+}
+
+.product-art i {
+  position: absolute;
+  bottom: 35px;
+  left: 55px;
+  width: 85px;
+  height: 78px;
+  border-radius: 55% 45% 50% 50%;
+  background: linear-gradient(145deg, #c37e59, #e3b176);
+}
+
+.product-art i:nth-child(2) {
+  bottom: 55px;
+  left: 104px;
+  width: 73px;
+  height: 71px;
+  background: linear-gradient(145deg, #a5b667, #d2c779);
+}
+
+.product-art b {
+  position: absolute;
+  top: 44px;
+  left: 109px;
+  width: 4px;
+  height: 50px;
+  border-radius: 5px;
+  background: #758c57;
+  transform: rotate(-30deg);
+}
+
+.product-info {
+  padding-top: 12px;
+}
+
+.eyebrow {
+  color: #77846e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product-info h1 {
+  margin: 13px 0 10px;
+  color: #173e2e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(34px, 4vw, 51px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+}
+
+.product-description {
+  color: #768178;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.product-price {
+  margin-top: 20px;
+  color: #315a3d;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.product-price small {
+  color: #7d897e;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.product-stock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: #728074;
+  font-size: 10px;
+}
+
+.product-stock > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7ca16a;
+}
+
+.offer-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e9df;
+}
+
+.offer-form h2 {
+  margin: 0 0 2px;
+  color: #294531;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.offer-form label {
+  display: grid;
+  gap: 6px;
+  color: #506154;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.offer-form input,
+.offer-form textarea {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #e1e7dd;
+  border-radius: 7px;
+  outline: 0;
+  color: #314638;
+  background: #fffefa;
+  font-size: 11px;
+}
+
+.offer-form input:focus,
+.offer-form textarea:focus {
+  border-color: #86a078;
+}
+
+.offer-form textarea {
+  resize: vertical;
+}
+
+.offer-form .button,
+.offer-login .button {
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.offer-form .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.offer-login {
+  margin-top: 26px;
+  padding-top: 15px;
+  border-top: 1px solid #e5e9df;
+}
+
+.offer-login p {
+  color: #728074;
+  font-size: 11px;
+}
+
+.form-success,
+.form-error {
+  padding: 10px;
+  border-radius: 7px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.form-success {
+  color: #355d3d;
+  background: #eff4e7;
+}
+
+.form-error {
+  color: #914936;
+  background: #fff2ec;
+}
+
+.product-state {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  color: #6d7c70;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .product-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .product-media {
+    min-height: 300px;
+  }
+
+  .product-media > img {
+    height: 300px;
+  }
+}

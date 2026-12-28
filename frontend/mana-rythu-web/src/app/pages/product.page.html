@@ -1,0 +1,62 @@
+<section class="product-page">
+  <a class="back-link" routerLink="/commodities"><span aria-hidden="true">←</span> {{ t('backToMarket') }}</a>
+  @if (loading()) {
+    <div class="product-state" role="status">{{ t('loading') }}</div>
+  } @else if (error()) {
+    <div class="product-state" role="alert">{{ error() }}</div>
+  } @else if (listing(); as item) {
+    <div class="product-layout">
+      <div class="product-media">
+        @if (item.images.length > 0) {
+          <img [src]="item.images[0].imageUrl" [alt]="item.images[0].altText || item.title">
+        } @else {
+          <div class="product-art" aria-hidden="true"><span>✳</span><i></i><i></i><b></b></div>
+        }
+        <span class="product-stamp">{{ t('listingDetails') }}</span>
+      </div>
+      <div class="product-info">
+        <span class="eyebrow">{{ item.commodityName }} · {{ item.unit }}</span>
+        <h1>{{ item.title }}</h1>
+        @if (item.description) {
+          <p class="product-description">{{ item.description }}</p>
+        }
+        <div class="product-price">{{ item.pricePerUnit | currency: 'INR' }} <small>/ {{ item.unit }}</small></div>
+        <div class="product-stock"><span></span>{{ item.quantity }} {{ item.unit }} {{ t('available') }}</div>
+
+        @if (auth.user()?.role === 'buyer') {
+          <form #offerForm="ngForm" class="offer-form" (ngSubmit)="submitOffer()">
+            <h2>{{ t('submitOffer') }}</h2>
+            @if (offerSuccess()) {
+              <div class="form-success" role="status">{{ t('offerSent') }}</div>
+            }
+            @if (offerError()) {
+              <div class="form-error" role="alert">{{ offerError() }}</div>
+            }
+            <label>
+              <span>{{ t('offerQuantity') }} ({{ item.unit }})</span>
+              <input type="number" name="quantity" [(ngModel)]="offer.quantity" min="0.001" [max]="item.quantity" step="0.001" required>
+            </label>
+            <label>
+              <span>{{ t('offerPrice') }} (₹)</span>
+              <input type="number" name="price" [(ngModel)]="offer.price" min="0" step="0.01" required>
+            </label>
+            <label>
+              <span>{{ t('message') }}</span>
+              <textarea name="message" [(ngModel)]="offer.message" rows="3" maxlength="2000"></textarea>
+            </label>
+            <button class="button button-dark" type="submit" [disabled]="offerForm.invalid || sendingOffer()">
+              {{ sendingOffer() ? t('loading') : t('submitOffer') }} <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        } @else if (!auth.user()) {
+          <div class="offer-login">
+            <p>{{ t('loginToOffer') }}</p>
+            <a class="button button-dark" [routerLink]="['/login']" [queryParams]="{ role: 'buyer' }">{{ t('login') }} <span aria-hidden="true">→</span></a>
+          </div>
+        } @else {
+          <div class="offer-login"><p>{{ t('buyerOnlyOffer') }}</p></div>
+        }
+      </div>
+    </div>
+  }
+</section>
